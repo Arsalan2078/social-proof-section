@@ -10,7 +10,13 @@
   @return math.div($value, 16px) * 1rem;
 }
 
-@function get-clamp($min-value, $max-value, $min-size, $max-size, $slope-unit) {
+@function get-clamp(
+  $min-value,
+  $max-value,
+  $min-size,
+  $max-size,
+  $slope-unit: vw
+) {
   @if math.unit($min-value) == "px" {
     $min-value: to-rem($min-value);
   }
@@ -37,5 +43,3 @@
     $max-value
   );
 }
-
-@debug get-var(fw, "bold")
