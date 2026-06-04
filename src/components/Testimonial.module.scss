@@ -34,11 +34,12 @@
 }
 .blockquote p {
   @extend %text-preset-3-medium;
+  quotes: "“" "”";
 
   &:before {
-    content: "“ ";
+    content: open-quote;
   }
   &:after {
-    content: " ”";
+    content: close-quote;
   }
 }

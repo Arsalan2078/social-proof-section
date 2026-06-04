@@ -6,6 +6,7 @@ const testimonials = defineCollection({
   loader: file("src/content/testimonials.json"),
   schema: z.object({
     id: z.number(),
+    icon: z.string(),
     customer: z.string(),
     testimonial: z.string(),
   }),
