@@ -1,17 +1,24 @@
 ---
+import SocialProofSection from "../components/SocialProofSection.astro"
 
+const title = "Frontend Mentor | Social proof section"
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" href="/favicon.png" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{title}</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<header>
+			<h1>{title}</h1>
+		</header>
+
+		<main>
+			<SocialProofSection />
+		</main>
 	</body>
 </html>
