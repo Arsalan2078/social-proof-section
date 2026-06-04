@@ -1,0 +1,22 @@
+---
+import css from "./Testimonial.module.scss";
+
+const { icon, customer, testimonial } = Astro.props;
+---
+
+<section class={css.card}>
+  <header class={css.header}>
+    <img src={icon} alt={customer} />
+
+    <h3>
+      <span>{customer}</span>
+      <span>Verified User</span>
+    </h3>
+  </header>
+
+  <blockquote class={css.blockquote}>
+    <p>
+      {testimonial}
+    </p>
+  </blockquote>
+</section>

@@ -1,0 +1,48 @@
+---
+import css from "./SocialProofSection.module.scss";
+
+import { getCollection } from "astro:content";
+import Testimonial from "./Testimonial.astro";
+import RatingBadge from "./RatingBadge.astro";
+const testimonials = await getCollection("testimonials");
+---
+
+<section class={css.section}>
+  <div class={css.row}>
+    <header class={css.header}>
+      <h2>10,000+ of our users love our products.</h2>
+      <p>
+        We only provide great products combined with excellent customer service.
+        See what our satisfied customers are saying about our services.
+      </p>
+    </header>
+
+    <section class={css.subSection1}>
+      <h2>Section 2</h2>
+
+      <ul>
+        <li><RatingBadge>Rated 5 Stars in Reviews</RatingBadge></li>
+        <li><RatingBadge>Rated 5 Stars in Report Guru</RatingBadge></li>
+        <li><RatingBadge>Rated 5 Stars in BestTech</RatingBadge></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class={css.subSection2}>
+    <h2>Section 3</h2>
+
+    <ul>
+      {
+        testimonials.map(({ data }) => (
+          <li>
+            <Testimonial
+              icon={data.icon}
+              customer={data.customer}
+              testimonial={data.testimonial}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</section>

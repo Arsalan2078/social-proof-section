@@ -1,0 +1,41 @@
+@use "../styles/abstracts/z-index" as *;
+
+.body {
+  @extend %text-preset-2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  padding-block: #{get-clamp(
+      80px,
+      118px,
+      get-var("bp", "sm"),
+      get-var("bp", "md")
+    )};
+  padding-inline: #{get-clamp(
+      24px,
+      80px,
+      get-var("bp", "sm"),
+      get-var("bp", "md")
+    )};
+}
+.header {
+  @extend %sr-only;
+}
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media screen and (min-width: #{get-var("bp", "md")}) {
+  .body {
+    padding-inline: #{get-clamp(
+        80px,
+        165px,
+        get-var("bp", "md"),
+        get-var("bp", "lg")
+      )};
+  }
+}

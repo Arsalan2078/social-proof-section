@@ -1,0 +1,40 @@
+@use "../abstracts/z-index" as *;
+
+:root {
+  --c-primary: #{get-var("c", "purple-900")};
+  --c-secondary: #{get-var("c", "purple-300")};
+  --c-rating-bg: #{get-var("c", "purple-100")};
+  --c-user-status: #{get-var("c", "pink-400")};
+  --c-white: #{get-var("c", "white")};
+
+  --fw-400: #{get-var("fw", "400")};
+  --fw-500: #{get-var("fw", "500")};
+  --fw-700: #{get-var("fw", "700")};
+
+  --fs-40-56: #{get-clamp(
+      get-var("fs", "40"),
+      get-var("fs", "56"),
+      get-var("bp", "sm"),
+      get-var("bp", "md")
+    )};
+  --fs-19: #{get-var("fs", "19")};
+  --fs-17: #{get-var("fs", "17")};
+
+  --lh-085: #{get-var("lh", "085")};
+  --lh-100: #{get-var("lh", "100")};
+  --lh-130: #{get-var("lh", "130")};
+  --lh-135: #{get-var("lh", "135")};
+
+  --ff-league-spartan: #{get-var("ff", "league-spartan")};
+
+  --ls-0: #{get-var("ls", "0")};
+  --ls-neg-030: #{get-var("ls", "neg-030")};
+  --ls-neg-060: #{get-var("ls", "neg-060")};
+  --ls-neg-200: #{get-var("ls", "neg-200")};
+
+  // root styles
+  color-scheme: light;
+  background-color: var(--c-white);
+  color: var(--c-secondary);
+  font-family: var(--ff-league-spartan);
+}
