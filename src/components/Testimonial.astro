@@ -1,0 +1,16 @@
+---
+import css from "./Testimonial.module.scss";
+
+const { customer, testimonial } = Astro.props;
+---
+
+<section>
+  <h3>
+    <span>{customer}</span>
+    <span>Verified User</span>
+  </h3>
+
+  <p>
+    {testimonial}
+  </p>
+</section>

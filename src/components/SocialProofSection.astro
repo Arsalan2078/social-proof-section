@@ -1,28 +1,45 @@
 ---
+import css from "./SocialProofSection.module.scss";
 
+import { getCollection } from "astro:content";
+import Testimonial from "./Testimonial.astro";
+import RatingBadge from "./RatingBadge.astro";
+const testimonials = await getCollection("testimonials");
 ---
 
-<section>
-  We only provide great products combined with excellent customer service.
-  See what our satisfied customers are saying about our services.
-  
-  Rated 5 Stars in Reviews
-  Rated 5 Stars in Report Guru
-  Rated 5 Stars in BestTech
-  
-  Colton Smith 
-  Verified Buyer
-  "We needed the same printed design as the one we had ordered a week prior.
-  Not only did they find the original order, but we also received it in time.
-  Excellent!"
-  
-  Irene Roberts 
-  Verified Buyer
-  "Customer service is always excellent and very quick turn around. Completely
-  delighted with the simplicity of the purchase and the speed of delivery."
-  
-  Anne Wallace 
-  Verified Buyer
-  "Put an order with this company and can only praise them for the very high
-  standard. Will definitely use them again and recommend them to everyone!"  
+<section class={css.section}>
+  <header>
+    <h2>10,000+ of our users love our products.</h2>
+    <p>
+      We only provide great products combined with excellent customer service.
+      See what our satisfied customers are saying about our services.
+    </p>
+  </header>
+
+  <section>
+    <h2>Section 2</h2>
+
+    <ul>
+      <li><RatingBadge>Rated 5 Stars in Reviews</RatingBadge></li>
+      <li><RatingBadge>Rated 5 Stars in Report Guru</RatingBadge></li>
+      <li><RatingBadge>Rated 5 Stars in BestTech</RatingBadge></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Section 3</h2>
+
+    <ul>
+      {
+        testimonials.map(({ data }) => (
+          <li>
+            <Testimonial
+              customer={data.customer}
+              testimonial={data.testimonial}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </section>
