@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "astro": "^6.4.4",
-    "esbuild": "^0.27.7"
+    "esbuild": "^0.27.7",
+    "sass": "^1.100.0"
   },
   "devDependencies": {
     "prettier": "3.8.3",
