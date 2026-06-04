@@ -1,16 +1,22 @@
 ---
 import css from "./Testimonial.module.scss";
 
-const { customer, testimonial } = Astro.props;
+const { icon, customer, testimonial } = Astro.props;
 ---
 
-<section>
-  <h3>
-    <span>{customer}</span>
-    <span>Verified User</span>
-  </h3>
+<section class={css.card}>
+  <header class={css.header}>
+    <img src={icon} alt={customer} />
 
-  <p>
-    {testimonial}
-  </p>
+    <h3>
+      <span>{customer}</span>
+      <span>Verified User</span>
+    </h3>
+  </header>
+
+  <blockquote class={css.blockquote}>
+    <p>
+      {testimonial}
+    </p>
+  </blockquote>
 </section>
